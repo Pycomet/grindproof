@@ -1,0 +1,32 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    // Forces the `type` keyword on cross-boundary imports, so an accidental
+    // *value* import from the Next.js tree fails here rather than as an
+    // "Unable to resolve module" at bundle time.
+    "isolatedModules": true,
+    // The web tree's types (DOM lib) and React Native's coexist in this
+    // program once AppRouter is pulled in. Without this they collide.
+    "skipLibCheck": true,
+    // No baseUrl: TypeScript 6 deprecates it, and `paths` already resolves
+    // relative to this file.
+    "paths": {
+      // `~/` is this app's own code.
+      "~/*": ["./src/*"],
+      // `@/` always means "across the boundary into the Next.js app". The web
+      // tree's own files import each other as `@/lib/...`, so this mapping has
+      // to exist for the AppRouter type graph to resolve at all. Never use
+      // `@/` for a value import — type-only, always.
+      "@/*": ["../src/*"],
+      "@server/*": ["../src/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}
