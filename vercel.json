@@ -1,4 +1,5 @@
 {
   "installCommand": "npm install --force --include=dev",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)mobile'"
 }
